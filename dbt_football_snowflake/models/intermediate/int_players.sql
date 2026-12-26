@@ -8,7 +8,6 @@ select
     pl.sub_position,
     pl.foot,
     pl.height_in_cm,
-    pl.date_of_birth,
     pl.age_in_years,
     pl.last_season,
     pl.loaded_timestamp,

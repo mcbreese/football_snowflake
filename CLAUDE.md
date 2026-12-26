@@ -267,8 +267,12 @@ When reviewing or writing code, check for:
   flagging it explicitly. The data is public, but player names and dates
   of birth are still personal data under UK GDPR. Those columns carry
   `meta.personal_data: true` and the `personal_data` tag. Keep
-  `date_of_birth` out of gold (expose derived ages instead) and tag any
-  new personal-data column the same way.
+  `date_of_birth` in `stg_players` only: intermediate and gold models
+  compute ages from it (`age_at_date`) but never output it, so no
+  dbt-built table stores it. Tag any new personal-data column the same
+  way. No Snowflake masking policy, by decision (26/12/2026): only
+  `CLAUDE_READONLY_ROLE` would lose access, so minimisation is the
+  control. Revisit if non-public personal data ever lands.
 
 ## Comment verbosity
 

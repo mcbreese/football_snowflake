@@ -14,7 +14,6 @@ with player_appearances as (
     select
         ap.appearance_player_sk,
         pl.player_name,
-        pl.date_of_birth,
         ap.appearance_date,
         gm.season,
         -- facts
@@ -81,7 +80,6 @@ select
         as player_appearance_sk,
     player_name,
     club_name,
-    date_of_birth,
     appearance_date,
     appearance_age_in_years,
     season,

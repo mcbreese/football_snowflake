@@ -43,13 +43,6 @@ models:
       - name: height_in_cm
         description: "{{ doc('height_in_cm') }}"
         data_type: INT
-      - name: date_of_birth
-        description: "{{ doc('date_of_birth') }}"
-        data_type: DATE
-        config:
-          meta:
-            personal_data: true
-          tags: ["personal_data"]
       - name: age_in_years
         description: "{{ doc('age_in_years') }}"
         data_type: INT

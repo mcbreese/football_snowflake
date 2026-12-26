@@ -22,6 +22,18 @@ permissions:
   contents: read
   actions: read # needed to find this workflow's own last successful run
 
+# One prod deploy at a time: merges in quick succession queue instead of
+# writing to PRD_ANALYTICS concurrently. cancel-in-progress is false so a
+# running deploy is never killed mid-build. GitHub keeps only one pending
+# run per group, so a third merge cancels the waiting one; that's safe
+# because each deploy diffs against the last *successful* run, so the next
+# one picks up the cancelled run's changes. dbt_scheduled.yml is
+# deliberately not in this group, so a deploy can never cancel a pending
+# weekly or manual full refresh.
+concurrency:
+  group: dbt-prod-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     # Run the workflow on a fresh GitHub-hosted Ubuntu runner

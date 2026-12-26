@@ -172,7 +172,10 @@ setup:
   prod`, then publishing `target/manifest.json` as a `prod-manifest`
   artifact for `dbt_test.yml` to diff PRs against). Selective
   (`state:modified+` against its own last successful run) — covers merged
-  code changes only, not data freshness for unchanged models.
+  code changes only, not data freshness for unchanged models. Runs one at
+  a time (`concurrency: dbt-prod-deploy`), so back-to-back merges queue
+  rather than build prod in parallel; `dbt_scheduled.yml` is deliberately
+  outside that group.
 - `.github/workflows/dbt_scheduled.yml` — weekly full `dbt build --target
   prod` (Mondays 04:00 UTC, cron `0 4 * * 1`; also `workflow_dispatch` for
   manual runs), independent of merges. This is what refreshes models that
